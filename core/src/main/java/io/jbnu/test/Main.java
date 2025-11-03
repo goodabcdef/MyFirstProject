@@ -83,6 +83,7 @@ public class Main extends ApplicationAdapter {
         level = 1;
         world = null;
 
+        // 텍스트
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("Galmuri14.ttf"));
         FreeTypeFontParameter parameter = new FreeTypeFontParameter();
         parameter.size = 30; // 크기
@@ -92,6 +93,7 @@ public class Main extends ApplicationAdapter {
         levelFont = generator.generateFont(parameter);
         generator.dispose();
 
+        //카메라
         camManager = new CameraManager();
         viewport = new FitViewport(WORLD_WIDTH, WORLD_HEIGHT, camManager.camera);
         camManager.camera.setToOrtho(false, WORLD_WIDTH, WORLD_HEIGHT);
@@ -115,6 +117,8 @@ public class Main extends ApplicationAdapter {
                 camManager.camera.update();
             }
         }
+
+        //클리어 1초 후 레벨 넘기기
         if(currentState == GameState.CLEARED) {
             clearTimer += delta; // 타이머를 증가시킴
 
@@ -165,11 +169,13 @@ public class Main extends ApplicationAdapter {
             scoreFont.draw(batch, "Level: " + level, camManager.camera.position.x - (camManager.camera.viewportWidth / 2) + 40, camManager.camera.viewportHeight - 20);
             scoreFont.draw(batch, "Coins Left: " + world.getCoinLeft(), camManager.camera.position.x - (camManager.camera.viewportWidth / 2) + 40, camManager.camera.viewportHeight - 60);
         }
+        // 일시정지 이미지
         if (currentState == GameState.PAUSED) {
             float x = camManager.camera.position.x - pauseTexture.getWidth() / 2f;
             float y = camManager.camera.position.y - pauseTexture.getHeight() / 2f;
             batch.draw(pauseTexture, x, y);
         }
+        // 클리어 이미지
         if (currentState == GameState.CLEARED) {
             float x = camManager.camera.position.x - clearTexture.getWidth() / 2f;
             float y = camManager.camera.position.y - clearTexture.getHeight() / 2f;
@@ -178,10 +184,19 @@ public class Main extends ApplicationAdapter {
         if (currentState == GameState.MAIN_MENU) {
             // 카메라는 (WORLD_WIDTH/2, WORLD_HEIGHT/2)에 위치함
             // 텍스트를 화면 중앙 근처에 그리기
-            float menuX = camManager.camera.position.x - 150; // 중앙 정렬을 위해 적절히 조절
+            float menuX = camManager.camera.position.x - 150;
             float menuY = camManager.camera.position.y + 100;
 
-            scoreFont.draw(batch, "SELECT LEVEL", menuX, menuY);
+            final float charWidth = jumpTexture.getWidth() * 0.2f;
+            final float charHeight = jumpTexture.getHeight() * 0.2f;
+
+            // 중앙 정렬을 위한 X, Y 위치 계산
+            float charX = camManager.camera.position.x - (charWidth / 2f); // 수정된 너비로 중앙 정렬
+            float charY = menuY + 50;
+
+            // 메인메뉴 내용 그리기
+            batch.draw(jumpTexture, charX, charY, charWidth, charHeight);
+            scoreFont.draw(batch, "BLUE MAN", menuX, menuY);
             scoreFont.draw(batch, "Press [1] - Level 1", menuX, menuY - 100);
             scoreFont.draw(batch, "Press [2] - Level 2", menuX, menuY - 150);
             scoreFont.draw(batch, "Press [3] - Level 3", menuX, menuY - 200);
@@ -225,16 +240,11 @@ public class Main extends ApplicationAdapter {
         }
     }
 
-    /**
-     * [수정된 헬퍼 메소드]
-     * 현재 키 입력 상태(좌, 우, 스페이스)를 화면 *오른쪽 위*에 그립니다.
-     * 카메를 기준으로 위치가 고정됩니다.
-     */
+    // 키보드 누른거 확인 이미지
     private void drawKeyInputs() {
         // 키의 원하는 너비와 높이
         final float KEY_WIDTH = 150;
         final float KEY_HEIGHT = 130;
-
         final float MARGIN = 40;
         final float PADDING = 10;
 

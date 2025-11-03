@@ -15,8 +15,6 @@ public class LevelData {
     public final Array<Vector2> ballPotionPositions = new Array<>();
     public final Vector2 flagPos  = new Vector2();
     public final Vector2 spawnPos = new Vector2();
-
-    // 🔹 레벨별 중력 (기본값: -9.8 * 200)
     public float gravity = -9.8f * 200f;
 
 
@@ -25,7 +23,7 @@ public class LevelData {
 
 
 
-    // 단일 추가
+    // 하나 추가
     public LevelData viewport(float width, float height) { viewportSize.set(width, height); return this; }
     public LevelData addBlock(float x, float y) { blockPositions.add(new Vector2(x, y)); return this; }
     public LevelData addCoin(float x, float y)  { coinPositions.add(new Vector2(x, y));  return this; }
@@ -34,14 +32,13 @@ public class LevelData {
     public LevelData addGravityNormalObject(float x, float y) { gravityNormalObjectPositions.add(new Vector2(x, y)); return this; }
     public LevelData addBallPotion(float x, float y) { ballPotionPositions.add(new Vector2(x, y)); return this; }
 
-    // 여러 개 한 번에 추가 (배열)
+    // 여러 개 한 번에 추가
     public LevelData addBlocks(float[][] points) {
         for (float[] p : points) {
             if (p != null && p.length >= 2) addBlock(p[0], p[1]);
         }
         return this;
     }
-
     public LevelData addCoins(float[][] points) {
         for (float[] p : points) {
             if (p != null && p.length >= 2) addCoin(p[0], p[1]);

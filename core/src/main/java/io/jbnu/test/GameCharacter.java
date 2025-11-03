@@ -27,6 +27,10 @@ public class GameCharacter {
         this.sprite = new Sprite(texture);
         this.sprite.setPosition(position.x, position.y);
 
+        sprite.setSize(75, 90);
+    }
+
+    public void setBallSize() {
         sprite.setSize(90, 90);
     }
 
